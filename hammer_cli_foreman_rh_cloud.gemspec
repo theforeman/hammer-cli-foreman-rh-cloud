@@ -26,7 +26,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency 'hammer_cli_katello', '>= 1.19', '< 6.0'
 
-  spec.required_ruby_version = '>= 2.7', '< 4'
+  spec.required_ruby_version = '>= 3.0', '< 4'
 
   spec.add_development_dependency 'ci_reporter', '>= 1.6.3', '< 2.0.0'
   spec.add_development_dependency 'gettext', '>= 3.1.3', '< 4.0.0'
