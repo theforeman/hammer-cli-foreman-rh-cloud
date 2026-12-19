@@ -21,17 +21,27 @@ describe 'insights inventory generate-report' do
     assert_match(/#{expected_error}/, result.err)
   end
 
-  it 'succeeds on sync with organization-id' do
+  it 'waits for the task by default' do
     api_expects(:inventory, :generate_report).with_params('organization_id' => 2).returns(response)
+    expect_foreman_task(task_id).at_least_once
     params = ['--organization-id', '2']
     result = run_cmd(@cmd + params)
-    assert_match(/Report generation started successfully/, result.out)
+    assert_equal HammerCLI::EX_OK, result.exit_code
   end
 
-  it 'succeeds on sync with no-upload' do
+  it 'waits for the task when no-upload is set' do
     api_expects(:inventory, :generate_report).with_params('organization_id' => 2, 'no_upload' => true).returns(response)
+    expect_foreman_task(task_id).at_least_once
     params = ['--organization-id', '2', '--no-upload']
     result = run_cmd(@cmd + params)
-    assert_match(/Report generation started successfully/, result.out)
+    assert_equal HammerCLI::EX_OK, result.exit_code
+  end
+
+  it 'returns the task id without waiting when async is set' do
+    api_expects(:inventory, :generate_report).with_params('organization_id' => 2).returns(response)
+    params = ['--organization-id', '2', '--async']
+    result = run_cmd(@cmd + params)
+    assert_equal HammerCLI::EX_OK, result.exit_code
+    assert_match(/Report generation started successfully, task id: #{task_id}/, result.out)
   end
 end

@@ -1,3 +1,5 @@
+require 'hammer_cli_foreman_tasks'
+
 module HammerCLIForemanRhCloud
   class InventoryCommand < HammerCLIForeman::Command
     desc 'Manage inventory related operations'
@@ -36,12 +38,14 @@ module HammerCLIForemanRhCloud
     end
 
     class GenerateCommand < HammerCLIForeman::Command
+      include HammerCLIForemanTasks::Async
+
       command_name 'generate-report'
       action :generate_report
       desc 'Start new report generation'
 
       option ['--no-upload'], :flag, _('Generate the report, but do not upload')
-      success_message _('Report generation started successfully')
+      success_message _('Report generation started successfully, task id: %<id>s')
       failure_message _('Failed to start report generation task, please check server logs for more information.')
 
       build_options
